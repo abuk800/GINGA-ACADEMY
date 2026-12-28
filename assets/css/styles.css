@@ -704,8 +704,8 @@ html:not(.js) .sticky-cta { transform: none; }
 /* Mission */
 .mission__body { margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem); align-items: start; }
 .mission__figure { margin: 0; max-width: 420px; }
-.mission__figure .photo-ph { aspect-ratio: 4 / 3; background: #e0d8c3; }
-@media (min-width: 900px) { .mission__figure .photo-ph { aspect-ratio: 4 / 5; } }
+.mission__photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 38%; border-radius: var(--radius); background: #e0d8c3; }
+@media (min-width: 900px) { .mission__photo { aspect-ratio: 4 / 5; object-position: 50% 45%; } }
 .mission__figure figcaption { margin-top: 0.75rem; font-weight: 600; font-size: 1rem; color: var(--ink-700); }
 .mission__text .lead { color: var(--ink-900); font-weight: 500; }
 .mission__sub { margin: 2.25rem 0 0.75rem; font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem); }
