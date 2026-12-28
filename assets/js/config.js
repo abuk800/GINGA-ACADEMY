@@ -7,7 +7,7 @@
  */
 window.FSK_CONFIG = {
   /* Ende des Neujahrspreises (Banner, Neujahrs-Abschnitt und Neujahrspreis verschwinden danach automatisch) */
-  promoEnd: '2027-01-15T23:59:59+01:00',
+  promoEnd: '2027-01-30T23:59:59+01:00',
 
   /* Preise in Euro: Neujahrspreis bis promoEnd, danach priceRegular */
   price: 149.95,

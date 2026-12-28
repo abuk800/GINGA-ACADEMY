@@ -29,7 +29,7 @@ Dann <http://localhost:8000> öffnen.
 
 Alles, was sich ändern kann, steht an einer Stelle:
 
-- `promoEnd`: Ende des Neujahrspreises (15.01.2027). Danach verschwinden Banner, Neujahrs-Abschnitt und Aktionshinweise automatisch, und überall gilt `priceRegular` (159,95 €). Preise stehen in `price` (149,95 €) und `priceRegular` (159,95 €). Texte mit Preis stehen zusätzlich im HTML (Suche nach `149,95`).
+- `promoEnd`: Ende des Neujahrspreises (30.01.2027). Danach verschwinden Banner, Neujahrs-Abschnitt und Aktionshinweise automatisch, und überall gilt `priceRegular` (159,95 €). Preise stehen in `price` (149,95 €) und `priceRegular` (159,95 €). Texte mit Preis stehen zusätzlich im HTML (Suche nach `149,95`).
 - `freeSpots`: Zahl der freien Plätze. **Nur eintragen, wenn sie echt und aktuell ist.** Bei `null` wird nichts angezeigt.
 - `bookedOut: true`: Das Camp ist ausgebucht. Alle Buttons werden zu „Auf die Warteliste“, die Anmeldung wird zur Warteliste (ohne Zahlungsart).
 - `endpoints`: Wohin die Formulare senden (POST, JSON). Bei `null` läuft der **Demo-Modus**: Die Formulare funktionieren, senden aber nichts, und ein gelber Hinweis ist sichtbar.
@@ -60,7 +60,7 @@ Noch offen:
 
 - **Veranstalter & Kontakt:** `[NAME DER UG]`, `[KONTAKT-E-MAIL]` (auch `mailto:`-Links anpassen), `[TELEFON]`, Instagram `[@HANDLE]` (Link in `index.html`)
 - **Camp:** `[TAG 1–4]` (Programminhalte der Camptage), `[ANFAHRT & PARKEN]`, `[AUSWEICHPLAN]` bei Unwetter, `[Betrag]` für die Frühbetreuung (Aufpreis), Größentabelle fürs Trikot
-- **Preis:** Neujahrspreis 149,95 € bis 15.01.2027, danach 159,95 € (eingetragen). Freie Plätze (`[ANZAHL PLÄTZE]`) werden über `freeSpots` in `config.js` gesteuert.
+- **Preis:** Neujahrspreis 149,95 € bis 30.01.2027, danach 159,95 € (eingetragen). Freie Plätze (`[ANZAHL PLÄTZE]`) werden über `freeSpots` in `config.js` gesteuert.
 - **Paket:** Ball und Urkunde sind in `index.html` als „unbestätigt“ markiert (`data-pending`). Bitte bestätigen oder streichen. Das Überraschungspaket enthält laut Veranstalter ein Trikot bzw. Oberteil, die Größe wird bei der Anmeldung abgefragt.
 - **Kontakt:** E-Mail support@DarePlay.de, Telefon Kevin Atakora +49 174 3174781 und Michi Köhn +49 15563 087425 sind eingetragen (Footer, Abschluss-Bereich, FAQ, Impressum). Noch offen: Instagram `[@HANDLE]`
 - **Bundesliga-Besuch:** Derrick Köhns Foto (`assets/img/derrick-koehn.webp`) ist nur 195×256 px groß und wurde 2× hochskaliert. Für scharfe Karten bitte eine größere Version als freigestelltes PNG/WebP austauschen. Dazu `[Tag & Uhrzeit der Besuche]`. Weitere Gäste: eine `fut--tba`-Karte in `index.html` durch eine Karte wie die von Derrick ersetzen (siehe Kommentar im HTML).
