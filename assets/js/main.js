@@ -20,14 +20,14 @@
   var params = new URLSearchParams(location.search);
   var isXmas = !root.classList.contains('xmas-over');
 
-  /* ---------- Weihnachts-Banner ---------- */
+  /* ---------- Aktions-Banner (Neujahrsaktion) ---------- */
   var banner = $('#xmas-banner');
-  if (banner && isXmas && store('fsk-xmas-banner') !== 'closed') {
+  if (banner && isXmas && store('fsk-promo-banner-neujahr') !== 'closed') {
     banner.hidden = false;
     var closeBtn = $('.xmas-banner__close', banner);
     if (closeBtn) closeBtn.addEventListener('click', function () {
       banner.hidden = true;
-      store('fsk-xmas-banner', 'closed');
+      store('fsk-promo-banner-neujahr', 'closed');
     });
   }
 
@@ -63,7 +63,7 @@
   if (source) {
     $$('a[href]').forEach(function (a) {
       var href = a.getAttribute('href');
-      if (!/^(anmeldung|gutschein)\.html/.test(href) && !/^\.\.\/(anmeldung|gutschein)\.html/.test(href)) return;
+      if (!/^(\.\.\/)?anmeldung\.html/.test(href)) return;
       var parts = href.split('#');
       parts[0] += (parts[0].indexOf('?') > -1 ? '&' : '?') + 'quelle=' + encodeURIComponent(source);
       a.setAttribute('href', parts.join('#'));
@@ -344,26 +344,10 @@
     $$('[data-hide-waitlist] input, [data-hide-waitlist] select', regForm).forEach(function (el) { if (waitlist) el.disabled = true; });
     var typeInput = $('input[name="art"]', regForm);
     if (typeInput) typeInput.value = waitlist ? 'warteliste' : 'anmeldung';
-    var codeParam = (params.get('code') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 24);
-    if (codeParam && $('#gutscheincode')) $('#gutscheincode').value = codeParam.toUpperCase();
-
-    /* Gutschein einlösen: Code wird Pflicht; eingetragener Code wählt die Zahlungsart vor */
-    var codeInput = $('#gutscheincode');
-    var voucherRadio = $('input[name="zahlungsart"][value="Gutschein"]', regForm);
-    if (codeInput && voucherRadio) {
-      codeInput.setAttribute('data-msg', 'Bitte den Gutschein-Code eintragen.');
-      codeInput.addEventListener('input', function () {
-        var anyChecked = $('input[name="zahlungsart"]:checked', regForm);
-        if (codeInput.value.trim() && !anyChecked) { voucherRadio.checked = true; setError(voucherRadio, ''); }
-      });
-      if (codeInput.value.trim()) voucherRadio.checked = true;
-    }
-
     var regRef = null;
     regForm.addEventListener('submit', function (e) {
       e.preventDefault();
       alertBox(regForm, '');
-      if (codeInput && voucherRadio) codeInput.required = voucherRadio.checked && !voucherRadio.disabled;
       if (!validate(regForm)) { alertBox(regForm, 'Bitte prüft die markierten Felder.'); return; }
       var data = collect(regForm);
       regRef = makeRef(waitlist ? 'WL' : 'FK');
@@ -383,9 +367,8 @@
           ['Trikotgröße', data.trikotgroesse],
           ['Elternteil', (data.eltern_vorname || '') + ' ' + (data.eltern_nachname || '')],
           ['E-Mail', data.eltern_email],
-          ['Gutschein', data.gutscheincode],
           ['Zahlungsart', waitlist ? '' : data.zahlungsart],
-          ['Status', waitlist ? 'Warteliste' : (data.gutscheincode ? 'Gutschein wird geprüft' : 'Zahlung offen')]
+          ['Status', waitlist ? 'Warteliste' : 'Zahlung offen']
         ]);
         if (!waitlist && FSK.startPayment(data, res)) return;
         showStep(regForm, 2);
@@ -422,63 +405,7 @@
     }
   }
 
-  /* ---------- Gutschein ---------- */
-  var vForm = $('#form-gutschein');
-  if (vForm) {
-    if (!C.endpoints || !C.endpoints.gutschein) showDemoNotes();
-    liveValidation(vForm);
-    var qtyInput = $('#anzahl', vForm);
-    var totalEl = $('[data-total]');
-    var price = root.classList.contains('xmas-over') ? (Number(C.priceRegular) || 159.95) : (Number(C.price) || 149.95);
-    var fmt = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    function updateTotal() {
-      var q = Math.min(10, Math.max(1, parseInt(qtyInput.value, 10) || 1));
-      qtyInput.value = q;
-      if (totalEl) totalEl.textContent = fmt.format(Math.round(q * price * 100) / 100);
-      return q;
-    }
-    $$('[data-qty]', vForm).forEach(function (b) {
-      b.addEventListener('click', function () {
-        qtyInput.value = (parseInt(qtyInput.value, 10) || 1) + Number(b.getAttribute('data-qty'));
-        updateTotal();
-      });
-    });
-    qtyInput.addEventListener('change', updateTotal);
-    updateTotal();
-
-    vForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      alertBox(vForm, '');
-      if (!validate(vForm)) { alertBox(vForm, 'Bitte prüft die markierten Felder.'); return; }
-      var data = collect(vForm);
-      data.anzahl = updateTotal();
-      data.betrag_eur = Math.round(data.anzahl * price * 100) / 100;
-      data.referenz = makeRef('GS');
-      data.zeitpunkt = new Date().toISOString();
-      var btn = $('button[type="submit"]', vForm);
-      busy(btn, true);
-      send('gutschein', data).then(function (res) {
-        busy(btn, false);
-        var ref = (res && res.reference) || data.referenz;
-        $$('[data-ref]').forEach(function (el) { el.textContent = ref; });
-        $$('[data-buyer-email]').forEach(function (el) { el.textContent = data.kaeufer_email; });
-        fillSummary($('#voucher-summary'), [
-          ['Bestellnummer', ref],
-          ['Anzahl', data.anzahl + ' × ' + fmt.format(price)],
-          ['Gesamt', fmt.format(data.betrag_eur)],
-          ['Für', data.beschenkter],
-          ['Zahlungsart', data.zahlungsart]
-        ]);
-        if (FSK.startPayment(data, res)) return;
-        showStep(vForm, 2);
-      }).catch(function () {
-        busy(btn, false);
-        alertBox(vForm, 'Das hat leider nicht geklappt. Bitte versucht es gleich noch einmal oder schreibt uns eine E-Mail.');
-      });
-    });
-  }
-
   FSK.version = '1.0.0';
-  FSK.isDemo = !(C.endpoints && (C.endpoints.anmeldung || C.endpoints.gutschein));
+  FSK.isDemo = !(C.endpoints && C.endpoints.anmeldung);
   if (FSK.isDemo && window.console) console.info('DarePlay Academy: ' + DEMO + ' – Formulare senden noch keine Daten (siehe assets/js/config.js).');
 })();

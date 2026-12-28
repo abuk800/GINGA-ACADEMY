@@ -2,14 +2,14 @@
  * DarePlay Academy – zentrale Einstellungen
  * ---------------------------------------
  * Diese Datei wird im <head> jeder Seite synchron geladen (sehr klein),
- * damit z. B. die Weihnachtsaktion ohne Flackern ein- bzw. ausgeblendet wird.
+ * damit z. B. die Neujahrsaktion ohne Flackern ein- bzw. ausgeblendet wird.
  * Alle Werte hier anpassen – nicht im HTML.
  */
 window.FSK_CONFIG = {
-  /* Ende des Weihnachtspreises (Banner, Weihnachts-Abschnitt und Weihnachtspreis verschwinden danach automatisch) */
-  christmasEnd: '2027-01-15T23:59:59+01:00',
+  /* Ende des Neujahrspreises (Banner, Neujahrs-Abschnitt und Neujahrspreis verschwinden danach automatisch) */
+  promoEnd: '2027-01-15T23:59:59+01:00',
 
-  /* Preise in Euro: Weihnachtspreis bis christmasEnd, danach priceRegular */
+  /* Preise in Euro: Neujahrspreis bis promoEnd, danach priceRegular */
   price: 149.95,
   priceRegular: 159.95,
 
@@ -29,8 +29,7 @@ window.FSK_CONFIG = {
    */
   endpoints: {
     anmeldung: null,
-    anmeldungDetails: null,
-    gutschein: null
+    anmeldungDetails: null
   },
 
   /*
@@ -56,6 +55,6 @@ window.FSK_CONFIG = {
   var c = window.FSK_CONFIG;
   var root = document.documentElement;
   root.classList.add('js');
-  if (Date.now() > Date.parse(c.christmasEnd)) root.classList.add('xmas-over');
+  if (Date.now() > Date.parse(c.promoEnd)) root.classList.add('xmas-over');
   if (c.bookedOut) root.classList.add('booked-out');
 })();
