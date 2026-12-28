@@ -405,6 +405,27 @@
     }
   }
 
+  /* ---------- FAQ: Kategorien auswählen ---------- */
+  var faqFilter = $('.faq-filter');
+  if (faqFilter) {
+    var faqItems = $$('.faq details[data-cat]');
+    var faqStatus = $('#faq-status');
+    var faqButtons = $$('button[data-cat]', faqFilter);
+    faqButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.getAttribute('data-cat');
+        var shown = 0;
+        faqButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        faqItems.forEach(function (d) {
+          var show = cat === 'alle' || d.getAttribute('data-cat') === cat;
+          d.hidden = !show;
+          if (show && window.getComputedStyle(d).display !== 'none') shown++;
+        });
+        if (faqStatus) faqStatus.textContent = shown + (shown === 1 ? ' Frage' : ' Fragen') + ' angezeigt';
+      });
+    });
+  }
+
   FSK.version = '1.0.0';
   FSK.isDemo = !(C.endpoints && C.endpoints.anmeldung);
   if (FSK.isDemo && window.console) console.info('DarePlay Academy: ' + DEMO + ' – Formulare senden noch keine Daten (siehe assets/js/config.js).');

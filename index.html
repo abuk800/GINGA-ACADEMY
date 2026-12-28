@@ -559,25 +559,42 @@
   <!-- 13 · FAQ -->
   <section class="section section--paper" id="faq" aria-labelledby="faq-title">
     <div class="container split split--4-8">
-      <h2 id="faq-title" class="display h2">Häufige Fragen</h2>
+      <div class="faq-head">
+        <h2 id="faq-title" class="display h2">Häufige Fragen</h2>
+        <div class="faq-filter" role="group" aria-label="Fragen nach Kategorie auswählen">
+          <button type="button" data-cat="alle" aria-pressed="true">Alle Fragen</button>
+          <button type="button" data-cat="training" aria-pressed="false">Kind &amp; Training</button>
+          <button type="button" data-cat="camp" aria-pressed="false">Camp &amp; Ablauf</button>
+          <button type="button" data-cat="anmeldung" aria-pressed="false">Anmeldung &amp; Preis</button>
+        </div>
+        <p class="visually-hidden" id="faq-status" role="status" aria-live="polite"></p>
+      </div>
       <div class="faq">
-        <details>
+        <details data-cat="training">
           <summary>Für wen ist das Camp?</summary>
           <div class="faq__body"><p>Für Anfänger und für fußballbegeisterte, motivierte Mädchen und Jungen von 6 bis 12 Jahren.</p></div>
         </details>
-        <details>
+        <details data-cat="training">
           <summary>Braucht mein Kind Vereinserfahrung?</summary>
           <div class="faq__body"><p>Nein. Das Camp ist für Anfänger genauso gedacht wie für Kinder, die schon im Verein spielen. Wichtig ist die Lust am Ball. Gerade Kinder, die sich bisher wenig zutrauen, profitieren davon, dass bei uns Fehler ausdrücklich erlaubt sind.</p></div>
         </details>
-        <details>
+        <details data-cat="training">
+          <summary>Wer sind die Trainer?</summary>
+          <div class="faq__body"><p>Das Camp wird von erfahrenen, DFB-lizenzierten Trainern und langjährig erfahrenen Trainern durchgeführt. Mit dabei sind Kevin und Michi. Mehr über uns findet ihr auf der Seite <a href="ueber-uns.html">Über uns</a>.</p></div>
+        </details>
+        <details data-cat="training">
+          <summary>Gibt es Gruppen- oder Einzeltraining?</summary>
+          <div class="faq__body"><p>Ja, auf Anfrage und vorab vor dem Camp. Schreibt uns an <a href="mailto:support@dareplay.de">support@DarePlay.de</a> oder ruft Kevin (<a href="tel:+491743174781">+49 174 3174781</a>) an.</p></div>
+        </details>
+        <details data-cat="camp">
           <summary>Wo und wann findet das Camp statt?</summary>
           <div class="faq__body"><p>Vom 22. bis 25.03.2027 auf der Sportanlage Arnheimweg, Arnheimweg 40, 48161 Münster. Treffen ist um 9:15 Uhr, das Training beginnt um 9:30 Uhr und endet um 15:00 Uhr. Hinweise zu Anfahrt und Parken: <span class="ph">[ANFAHRT &amp; PARKEN]</span>.</p></div>
         </details>
-        <details>
+        <details data-cat="camp">
           <summary>Gibt es eine Betreuung vor dem Training?</summary>
           <div class="faq__body"><p>Ja. Eine Frühbetreuung ist ab 8:00 Uhr gegen Aufpreis möglich (<span class="ph">[Betrag]</span>). Den Wunsch gebt ihr bei der Anmeldung an.</p></div>
         </details>
-        <details>
+        <details data-cat="camp">
           <summary>Was muss mitgebracht werden?</summary>
           <div class="faq__body">
             <ul>
@@ -587,39 +604,31 @@
             <p>Mittagessen und Getränke bekommt euer Kind von uns, ebenso das Überraschungspaket mit Trikot bzw. Oberteil, einen Ball und zum Abschluss eine Urkunde. Die Größe gebt ihr bei der Anmeldung an.</p>
           </div>
         </details>
-        <details>
+        <details data-cat="camp">
           <summary>Was gibt es zu essen und zu trinken?</summary>
           <div class="faq__body"><p>Ein gesundes, sportlergerechtes Mittagessen und Getränke während des gesamten Trainingstages. Allergien und Unverträglichkeiten gebt ihr bei der Anmeldung an.</p></div>
         </details>
-        <details>
+        <details data-cat="camp">
           <summary>Was passiert bei schlechtem Wetter?</summary>
           <div class="faq__body"><p>Fußball ist ein Draußensport, bei Regen wird gespielt. Bei Gewitter oder Unwetter gilt: <span class="ph">[AUSWEICHPLAN, z. B. Halle oder Vereinsheim]</span>. Packt eurem Kind am besten Wechselkleidung ein.</p></div>
         </details>
-        <details data-xmas>
+        <details data-xmas data-cat="anmeldung">
           <summary>Wie lange gilt der Neujahrspreis?</summary>
           <div class="faq__body"><p>Bis zum 30.01.2027 kostet ein Platz 149,95&nbsp;€. Ab dem 31.01.2027 kostet er 159,95&nbsp;€. Der Preis gilt pro Kind.</p></div>
         </details>
-        <details>
+        <details data-cat="anmeldung">
           <summary>Was bekommt mein Kind?</summary>
           <div class="faq__body"><p>Jedes Kind bekommt ein Überraschungspaket, unter anderem mit Trikot bzw. Oberteil. Die Größe gebt ihr bei der Anmeldung an. Außerdem bekommt jedes Kind einen Ball und zum Abschluss eine Urkunde. Dazu kommen Mittagessen und Getränke an allen Camptagen und der Besuch der Bundesliga-Profis.</p></div>
         </details>
-        <details>
+        <details data-cat="anmeldung">
           <summary>Gibt es einen Geschwisterrabatt?</summary>
           <div class="faq__body"><p>Nein. Der Preis gilt pro Kind. Dafür sind Training, Mittagessen, Getränke und Überraschungspaket enthalten.</p></div>
         </details>
-        <details>
-          <summary>Gibt es Gruppen- oder Einzeltraining?</summary>
-          <div class="faq__body"><p>Ja, auf Anfrage und vorab vor dem Camp. Schreibt uns an <a href="mailto:support@dareplay.de">support@DarePlay.de</a> oder ruft Kevin (<a href="tel:+491743174781">+49 174 3174781</a>) an.</p></div>
-        </details>
-        <details>
+        <details data-cat="anmeldung">
           <summary>Wie sind die Stornobedingungen?</summary>
           <div class="faq__body"><p><span class="ph">[STORNOBEDINGUNGEN, kurze Zusammenfassung vom Veranstalter]</span> Alle Details findet ihr in den <a href="agb.html#storno">AGB und Stornobedingungen</a>.</p></div>
         </details>
-        <details>
-          <summary>Wer sind die Trainer?</summary>
-          <div class="faq__body"><p>Das Camp wird von erfahrenen, DFB-lizenzierten Trainern und langjährig erfahrenen Trainern durchgeführt. Mit dabei sind Kevin und Michi. Mehr über uns findet ihr auf der Seite <a href="ueber-uns.html">Über uns</a>.</p></div>
-        </details>
-        <details>
+        <details data-cat="anmeldung">
           <summary>Wie werden Fotos verwendet?</summary>
           <div class="faq__body"><p>Nur mit eurer Erlaubnis. Bei der Anmeldung entscheidet ihr aktiv mit Ja oder Nein, ob Fotos und Videos eures Kindes <span class="ph">[z. B. auf unserer Website und auf Instagram]</span> gezeigt werden dürfen. Ohne Zustimmung veröffentlichen wir keine Bilder eures Kindes. Eure Einwilligung könnt ihr jederzeit widerrufen.</p></div>
         </details>
